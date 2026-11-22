@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<title>Games, agents and a Quest &middot; Meta Horizon &middot; Nathan O'Brien</title>
+<meta name="description" content="Prepared for Meta Horizon: Snap Quiz, a multiplayer trivia game with an AI authoring pipeline a person reviews; Screenshot to Tokens, a hackathon entry built on SAM 3.1 and Muse Spark; and a VR walkthrough prototype for the Meta Quest 3S built in Godot and OpenXR." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One reading column; N8+US paper and green identity (same system as the other demo pages) */
+:root{
+  --paper:#f1efe8;--ink:#231f20;--text:#2a2622;--muted:#6f6b62;--line:#e2ddcf;--band:#e7e2d5;--card:#fff;
+  --green:#8dc63f;--green-ink:#46701e;--green-bg:#eaf3dc;
+  --amber:#8a5a00;--amber-bg:#fbf1dc;
+  --blue:#2b5b84;--blue-bg:#e3ecf4;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b1a17;--ink:#f1efe8;--text:#d9d5cb;--muted:#9a958a;--line:#37342e;--band:#26241f;--card:#222019;
+  --green-ink:#a9d45f;--green-bg:#26301a;--amber:#e0b66a;--amber-bg:#2e2716;--blue:#8fb8de;--blue-bg:#1c2833;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b1a17;--ink:#f1efe8;--text:#d9d5cb;--muted:#9a958a;--line:#37342e;--band:#26241f;--card:#222019;
+  --green-ink:#a9d45f;--green-bg:#26301a;--amber:#e0b66a;--amber-bg:#2e2716;--blue:#8fb8de;--blue-bg:#1c2833;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased;line-height:1.55;font-size:15.5px}
+a{color:var(--green-ink);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.08;margin:0 0 14px;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:17px;max-width:66ch;margin:0 0 10px}.lede b{color:var(--ink);font-weight:600}
+.who{font-size:14px;color:var(--muted);max-width:68ch;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 0;font-size:14px}
+section{margin-top:44px}
+.bh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--band);border-radius:8px;padding:11px 15px;margin:0 0 14px}
+.bh h2{margin:0;font-size:20px;font-weight:700;color:var(--ink);text-wrap:balance}
+.bh .one{margin-left:auto;font-size:13px;color:var(--muted);font-style:italic;max-width:46ch}
+h3{font-size:16px;color:var(--ink);margin:22px 0 8px}
+p{margin:0 0 10px;max-width:70ch}p b,li b,td b{font-weight:600;color:var(--ink)}
+ul{margin:0 0 10px;padding-left:19px;max-width:72ch}li{margin:0 0 6px}li::marker{color:var(--green-ink)}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+.small{font-size:13px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.btn{display:inline-block;font-weight:600;font-size:14px;border-radius:6px;padding:8px 14px;background:var(--ink);color:var(--paper)}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--band);color:var(--muted);vertical-align:2px}
+.tag.g{background:var(--green-bg);color:var(--green-ink)}
+
+/* screens: a horizontal strip of phone-size shots */
+.shots{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 auto;width:170px;scroll-snap-align:start}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.shots figcaption{font-size:12px;color:var(--muted);margin-top:5px}
+.wide{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+
+/* pipeline strip: a real sequence, so numbered */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 12px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--green-ink);letter-spacing:.06em}
+.step h4{margin:0;font-size:15px;color:var(--ink)}
+.step p{font-size:13px;margin:0}
+.step .ev{margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.step.person{background:var(--green-bg);border-color:transparent}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+
+/* two-user map */
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
+@media (max-width:860px){.pair{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.card ul{margin:0;padding-left:17px;font-size:14px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+
+/* numbers */
+.tw{overflow-x:auto;margin:0 -2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-family:var(--mono);font-size:26px;color:var(--ink);font-weight:700;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+.note{background:var(--amber-bg);border-radius:8px;padding:10px 14px;font-size:13.5px;max-width:72ch}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FJ2Q9HVPTZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FJ2Q9HVPTZ');</script>
+<script src="/assets/umami-guard.js?v=20261120"></script>
+<script defer src="https://stats.n8plusus.com/script.js" data-website-id="1ffbf343-e2b5-41ec-be9c-f723ec2a0121" data-domains="n8plusus.com,www.n8plusus.com" data-before-send="umamiBeforeSend"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Prepared for Meta Horizon &middot; Design Engineer</p>
+  <h1>A game where AI drafts and people decide, Meta&rsquo;s models in a working tool, and a house you can walk through on a Quest</h1>
+  <p class="lede">Three projects that aren't on my portfolio site yet. <b>Snap Quiz</b> is a multiplayer trivia game whose questions come from an AI pipeline a person reviews before anything ships. <b>Screenshot to Tokens</b> is my Meta hackathon entry, built on SAM 3.1, Muse Spark and Meta's speech model. <b>The Quest prototype</b> turns phone scans of real rooms into a life-size scene you stand in, at the headset's full frame rate.</p>
+  <p class="who">Nathan O'Brien &middot; Minneapolis &middot; design engineer. Eleven years at BuzzFeed, now running Metatoy, a small studio building tools for people and AI agents. Portfolio: <a href="/design">n8plusus.com/design</a></p>
+  <nav class="toc" aria-label="On this page"><a href="#snap">Snap Quiz</a><a href="#s2t">Screenshot to Tokens</a><a href="#quest">Quest prototype</a><a href="#map">How they map to this role</a></nav>
+
+  <!-- SNAP QUIZ -->
+  <section id="snap" aria-labelledby="h-snap">
+    <div class="bh"><h2 id="h-snap">Snap Quiz</h2><span class="one">Party trivia where you build the question to fool your friends</span></div>
+    <p>A multiplayer party game I designed and built at BuzzFeed in 2026. Instead of only answering trivia, each player <b>builds</b> a question, Mad-Libs style: the choices you make change the question itself, and a well-built question can flip to a different right answer to fool the room. It runs as a single page with real-time multiplayer on Firestore. At the end, every player gets a share card crediting the question they wrote.</p>
+    <div class="cta">
+      <a class="btn" href="https://snap-quiz.vibe.buzzfeed.ai/" target="_blank" rel="noopener">Play it live</a>
+      <a class="btn ghost" href="/demo/20260803/pages/snap-quiz.html">More screens and the authoring tool</a>
+    </div>
+    <p class="small">Best on a phone. Start a party on one device and join it on another.</p>
+
+    <h3>The loop</h3>
+    <div class="shots" role="list">
+      <figure role="listitem"><img loading="lazy" src="/demo/20260803/assets/portfolio/i-snap-quiz/0a-start-party.png" alt="Start a party screen"><figcaption>1 &middot; Start a party</figcaption></figure>
+      <figure role="listitem"><img loading="lazy" src="/demo/20260803/assets/portfolio/i-snap-quiz/1-build-1.png" alt="Building a question by picking words for each blank"><figcaption>2 &middot; Build your question</figcaption></figure>
+      <figure role="listitem"><img loading="lazy" src="/demo/20260803/assets/portfolio/i-snap-quiz/3-play-answering.png" alt="Answering a friend's question"><figcaption>3 &middot; Answer theirs</figcaption></figure>
+      <figure role="listitem"><img loading="lazy" src="/demo/20260803/assets/portfolio/i-snap-quiz/4-scores.png" alt="Scores, showing who fooled whom"><figcaption>4 &middot; See who got fooled</figcaption></figure>
+      <figure role="listitem"><img loading="lazy" src="/demo/20260803/assets/portfolio/i-snap-quiz/6-share-artifact.png" alt="Generated share card crediting the player's question"><figcaption>5 &middot; Your share card</figcaption></figure>
+    </div>
+
+    <h3>Where the questions come from: an AI pipeline a person reviews</h3>
+    <p>Each game pack starts as a published BuzzFeed trivia quiz. A command-line pipeline turns it into playable questions, with an LLM doing the creative drafting inside hard limits, and a person approving the result in a review tool before it reaches players.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01 &middot; QUALIFY</span><h4>Check the source</h4><p>A deterministic check, no AI: enough questions, real right answers, English, self-contained.</p><span class="ev">19 of 639 quizzes passed</span></div>
+      <div class="step"><span class="n">02 &middot; EXTRACT</span><h4>Read the quiz</h4><p>Pull each question, its answer and its options into a typed record.</p><span class="ev">schema-checked</span></div>
+      <div class="step"><span class="n">03 &middot; DRAFT</span><h4>LLM writes the variations</h4><p>Mad-Libs frames, wrong-answer pools and the "re-roll" twists that flip a question's answer.</p><span class="ev">per-pack cost limit</span></div>
+      <div class="step"><span class="n">04 &middot; VERIFY</span><h4>Second pass checks it</h4><p>Every twist goes through a stricter verifier. If it can't confirm the new answer, the twist is dropped.</p><span class="ev">fails closed</span></div>
+      <div class="step person"><span class="n">05 &middot; REVIEW</span><h4>A person publishes</h4><p>The Ghost Writer tool: import, qualify, generate, review and edit, then publish. Nothing ships without it.</p><span class="ev">human sign-off</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">105</div><div class="k">tests on the pack pipeline and authoring engine, all passing (run 11/20/2026)</div></div>
+      <div class="stat"><div class="big">$0</div><div class="k">for most drafting: a local model writes the common cases and the cloud model is paid only for the twists</div></div>
+      <div class="stat"><div class="big">0</div><div class="k">npm dependencies in the pipeline; it runs offline as a command-line tool</div></div>
+    </div>
+    <img class="wide" loading="lazy" src="ghost-writer-library-crop.png" alt="Ghost Writer pack library, listing three published packs marked immutable">
+    <p class="small" style="margin-top:6px">Ghost Writer, the review tool. Its five stages are library, import and qualify, generate, review and preview, then publish. Publishing is one-way, so a published pack can't be changed under players.</p>
+  </section>
+
+  <!-- SCREENSHOT TO TOKENS -->
+  <section id="s2t" aria-labelledby="h-s2t">
+    <div class="bh"><h2 id="h-s2t">Screenshot to Tokens</h2><span class="one">Meta Global AI Developer Hackathon, Oct 26 to Nov 4, 2026</span></div>
+    <p>My hackathon entry, and the project where I explored Meta&rsquo;s models most deeply. Point it at a live web app with no design system. It captures the page, <b>SAM 3.1</b> finds the interface from pixels alone, <b>Muse Spark</b> names a three-tier token set with a reason for each token, and <b>a person accepts, renames or merges</b> before the hard-coded values are rewritten. Four checks then prove the rewrite changes nothing on screen before a pull request opens.</p>
+    <a href="https://www.youtube.com/watch?v=RpnO9HfF98E" target="_blank" rel="noopener" aria-label="Watch the 2 minute 55 second demo on YouTube"><img class="wide" loading="lazy" src="s2t-demo-thumb.jpg" alt="Screenshot to Tokens demo video thumbnail"></a>
+    <div class="cta" style="margin-top:12px">
+      <a class="btn" href="https://www.youtube.com/watch?v=RpnO9HfF98E" target="_blank" rel="noopener">Watch the 2:55 demo</a>
+      <a class="btn ghost" href="https://s2t.sorbcloud.com" target="_blank" rel="noopener">Try it live</a>
+      <a class="btn ghost" href="https://github.com/nhunsaker/screenshot-to-tokens" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+
+    <h3>Meta&rsquo;s models, and what each one did</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Job in the pipeline</th><th>What I measured</th></tr></thead>
+      <tbody>
+        <tr><td><b>SAM 3.1</b> (hosted, and open weights on a GPU)</td><td>Finds buttons, labels and controls from pixels, where the page markup says nothing</td><td>On a page built only from divs: 8 of 8 buttons found, versus 0 of 8 from the page structure. Open weights matched hosted on every test.</td></tr>
+        <tr><td><b>Muse Spark</b> (hosted, and Muse Spark Open)</td><td>Names a primitive, semantic and component token set, with a reason per token</td><td>Open weights named tokens in 3 to 4.4 s versus 13.7 to 26 s hosted, with identical eval results. About $0.007 per run.</td></tr>
+        <tr><td><b>Muse Voice Transcribe</b></td><td>&ldquo;Point and say&rdquo;: click an element and say the change, for example &ldquo;make it readable, keep our gray&rdquo;</td><td>21 elements went from 2.95:1 to 4.53:1 contrast, failing text pairs fell from 41 to 20, 0 regressions, 3 of 3 runs</td></tr>
+      </tbody>
+    </table></div>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><div class="big">0 px</div><div class="k">changed on all 23 stable public sites it rewrote (3,687 values, 28 sites run)</div></div>
+      <div class="stat"><div class="big">343</div><div class="k">tests, run offline against stand-ins for every model call, so the pipeline runs without any API key</div></div>
+      <div class="stat"><div class="big">23 s</div><div class="k">end to end on a real dashboard app, capture to reviewed rewrite</div></div>
+    </div>
+    <p class="small">Every model step sits behind a provider with an offline stand-in, which is how the same pipeline ran on Meta&rsquo;s hosted API, on open weights, and in tests.</p>
+  </section>
+
+  <!-- QUEST -->
+  <section id="quest" aria-labelledby="h-quest">
+    <div class="bh"><h2 id="h-quest">A walkthrough of a real house on the Quest 3S</h2><span class="one">Studio prototype &middot; Godot 4 &middot; OpenXR &middot; Gaussian splats</span></div>
+    <p>A personal project at my studio: stand inside life-size, photoreal rooms of a real house on a Meta Quest 3S, and teleport around them. The whole pipeline uses free tools. An iPhone captures each room as a Gaussian-splat scan, a Node script cleans it and fits it to a per-room budget, and a native Godot app renders it in the headset. The plan is to share it with family through a Meta Horizon release channel instead of sideloading.</p>
+    <p class="small">The scans are of my family's home, so this page describes the pipeline and the numbers rather than showing the rooms. I'm happy to walk through it on a call.</p>
+
+    <div class="steps">
+      <div class="step"><span class="n">01 &middot; CAPTURE</span><h4>Scan a room</h4><p>iPhone and Scaniverse in splat mode: 30 to 60 seconds per room, processed on the phone.</p><span class="ev">284,134 splats, room 1</span></div>
+      <div class="step"><span class="n">02 &middot; CLEAN</span><h4>Crop and tidy</h4><p>Optional hand pass in SuperSplat, in the browser, to remove stray splats and align rooms.</p><span class="ev">when a scan needs it</span></div>
+      <div class="step"><span class="n">03 &middot; FIT</span><h4>Script to a budget</h4><p>A Node pipeline on PlayCanvas's splat-transform: box-crop, cap splat size, drop lighting bands, decimate.</p><span class="ev">220,000 splats &middot; 2.7 MB</span></div>
+      <div class="step"><span class="n">04 &middot; BUILD</span><h4>Godot app</h4><p>Godot 4.7 with OpenXR and Meta's vendor plugin, one scene per room, teleport and snap turn.</p><span class="ev">loads in 446 ms</span></div>
+      <div class="step person"><span class="n">05 &middot; WEAR IT</span><h4>Stand in the room</h4><p>Installed on the Quest 3S over adb, with a frame-rate logger reading the headset in real time.</p><span class="ev">locked 72 fps</span></div>
+    </div>
+
+    <h3>The finding: size, not count</h3>
+    <p>The first real room ran at 26 frames per second, far below the headset's 72. The obvious fix was fewer splats, but the scan analysis said otherwise: 4% of the splats were 0.5 to 15 metres wide and 10% sat 6 to 240 metres away. Huge background blobs were filling the screen. Cropping the room and capping splat size fixed it, with only 23% fewer splats.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Test (10/1/2026, Quest 3S)</th><th>Splats</th><th>Frame rate</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Synthetic room</td><td class="num">100,000</td><td class="num">72 fps</td><td>Pinned at the 72 Hz cap</td></tr>
+        <tr><td>Synthetic room</td><td class="num">500,000</td><td class="num">35&ndash;50 fps</td><td>Too heavy: sets the budget</td></tr>
+        <tr><td>Real living room, as scanned</td><td class="num">284,134</td><td class="num">26 fps</td><td>Oversized background splats</td></tr>
+        <tr><td><b>Same room, cropped and capped</b></td><td class="num"><b>220,000</b></td><td class="num"><b>72 fps, flat</b></td><td><b>Passes the comfort bar</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px">Status: one room built and proven in the headset. Next: more rooms, teleporting between them, collision, and the Horizon release channel for family installs.</p>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" aria-labelledby="h-map">
+    <div class="bh"><h2 id="h-map">How these map to the role</h2><span class="one">One pipeline, two users, built on Meta&rsquo;s own AI tools</span></div>
+    <div class="pair">
+      <div class="card"><h4>The creator sees, steers and undoes</h4><ul>
+        <li>Snap Quiz's review tool: a person qualifies, edits and publishes every pack the AI drafts.</li>
+        <li>Screenshot to Tokens: a person accepts, renames or merges every token before code changes, and can steer by pointing and speaking.</li>
+        <li>The Quest pipeline reports each room's numbers (splat count, file size, frame rate) so I decide whether a scan is good enough.</li>
+        <li>At BuzzFeed I built Callout, an admin tool with live preview, undo, redo and autosave.</li>
+      </ul></div>
+      <div class="card"><h4>The agent gets a well-bounded path</h4><ul>
+        <li>A schema check on every pack before it is written, so a bad draft fails loudly instead of shipping.</li>
+        <li>A cost limit per pack, and a verifier that drops anything it can't confirm.</li>
+        <li>Every model call behind a provider with an offline stand-in, and four checks that block any rewrite that changes the screen.</li>
+        <li>Budgets the scene must fit (splat count, size, frame rate), checked by script, not by eye.</li>
+      </ul></div>
+      <div class="card"><h4>Hands-on with Meta&rsquo;s AI tools</h4><ul>
+        <li>Built a working pipeline on the Meta Model API: SAM 3.1 for vision, Muse Spark for naming, Muse Voice Transcribe for speech.</li>
+        <li>Ran the same steps on hosted models and on open weights, and measured both: open weights matched hosted on the evals and named tokens in 3 to 4.4 s instead of 13.7 to 26 s.</li>
+        <li>Prototyped on my own Meta Quest 3S with Meta&rsquo;s OpenXR vendor plugin.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer>Nathan O'Brien &middot; <a href="https://n8plusus.com">n8plusus.com</a> &middot; <a href="/design">Design portfolio</a> &middot; Prepared November 2026</footer>
+</div>
+</body>
+</html>
