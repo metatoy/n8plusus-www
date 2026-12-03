@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<title>Dense UI, safe for agents &middot; Netwrix &middot; Nathan O'Brien</title>
+<meta name="description" content="Prepared for Netwrix: four projects on UI architecture, design ownership and AI-first development. An AI layer for an enterprise design system, Callout, Sorb, and an agent-led framework migration." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One reading column; N8+US paper and green identity (same system as the other demo pages) */
+:root{
+  --paper:#f1efe8;--ink:#231f20;--text:#2a2622;--muted:#6f6b62;--line:#e2ddcf;--band:#e7e2d5;--card:#fff;
+  --green:#8dc63f;--green-ink:#46701e;--green-bg:#eaf3dc;
+  --amber:#8a5a00;--amber-bg:#fbf1dc;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b1a17;--ink:#f1efe8;--text:#d9d5cb;--muted:#9a958a;--line:#37342e;--band:#26241f;--card:#222019;
+  --green-ink:#a9d45f;--green-bg:#26301a;--amber:#e0b66a;--amber-bg:#2e2716;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b1a17;--ink:#f1efe8;--text:#d9d5cb;--muted:#9a958a;--line:#37342e;--band:#26241f;--card:#222019;
+  --green-ink:#a9d45f;--green-bg:#26301a;--amber:#e0b66a;--amber-bg:#2e2716;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased;line-height:1.55;font-size:15.5px}
+a{color:var(--green-ink);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.08;margin:0 0 14px;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:17px;max-width:66ch;margin:0 0 10px}.lede b{color:var(--ink);font-weight:600}
+.who{font-size:14px;color:var(--muted);max-width:68ch;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 0;font-size:14px}
+section{margin-top:44px}
+.bh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--band);border-radius:8px;padding:11px 15px;margin:0 0 14px}
+.bh h2{margin:0;font-size:20px;font-weight:700;color:var(--ink);text-wrap:balance}
+.bh .one{margin-left:auto;font-size:13px;color:var(--muted);font-style:italic;max-width:46ch}
+h3{font-size:16px;color:var(--ink);margin:22px 0 8px}
+p{margin:0 0 10px;max-width:70ch}p b,li b,td b{font-weight:600;color:var(--ink)}
+ul{margin:0 0 10px;padding-left:19px;max-width:72ch}li{margin:0 0 6px}li::marker{color:var(--green-ink)}
+code{font-family:var(--mono);font-size:12.5px}
+.small{font-size:13px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.btn{display:inline-block;font-weight:600;font-size:14px;border-radius:6px;padding:8px 14px;background:var(--ink);color:var(--paper)}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wide{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 10px}
+.duo figure{margin:0;min-width:0}.duo figcaption,.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+.fig{margin:8px 0 10px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 12px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--green-ink);letter-spacing:.06em}
+.step h4{margin:0;font-size:15px;color:var(--ink)}
+.step p{font-size:13px;margin:0}
+.step.person{background:var(--green-bg);border-color:transparent}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
+@media (max-width:860px){.pair{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.card ul{margin:0;padding-left:17px;font-size:14px}
+.card p{font-size:14px;margin:0 0 6px}
+.tw{overflow-x:auto;margin:0 -2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.big{font-family:var(--mono);font-size:26px;color:var(--ink);font-weight:700;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;margin:8px 0 10px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.also .card{display:flex;flex-direction:column}
+.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:6px;margin:0 0 10px;background:var(--paper)}
+.banner{width:100%;aspect-ratio:2/1;border-radius:6px;border:1px solid var(--line);background-repeat:no-repeat;background-position:center;margin:0 0 10px}
+.links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.btn.sm{font-size:13px;padding:6px 11px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FJ2Q9HVPTZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FJ2Q9HVPTZ');</script>
+<script src="/assets/umami-guard.js?v=20261120"></script>
+<script defer src="https://stats.n8plusus.com/script.js" data-website-id="1ffbf343-e2b5-41ec-be9c-f723ec2a0121" data-domains="n8plusus.com,www.n8plusus.com" data-before-send="umamiBeforeSend"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Prepared for Netwrix &middot; Staff UI Engineer &middot; Access Analyzer</p>
+  <h1>Interfaces for expert users, built so people and coding agents can extend them safely</h1>
+  <p class="lede">Four projects, chosen for this role. Each shows a decision I owned, the alternatives I considered and what each cost. <b>An AI layer for an enterprise design system</b>, so coding agents use components correctly. <b>Callout</b>, an admin tool whose live preview runs on the production renderer. <b>Sorb</b>, a product where I designed every screen and built it. <b>An agent-led framework migration</b> that started by building a safety net.</p>
+  <p class="who">Nathan O'Brien &middot; Minneapolis &middot; design engineer. Eleven years at BuzzFeed, the last as a Staff engineer owning the React front end of the social-publishing platform. Now on contract building AI tooling for an enterprise design system, and running Metatoy, a small studio. Portfolio: <a href="/portfolio/">n8plusus.com/portfolio</a></p>
+  <nav class="toc" aria-label="On this page"><a href="#ai">AI-ready design system</a><a href="#callout">Callout</a><a href="#sorb">Sorb</a><a href="#migration">Agent-led migration</a><a href="#also">Also relevant</a><a href="#map">How this maps to the role</a></nav>
+
+  <!-- AI-READY DESIGN SYSTEM -->
+  <section id="ai" aria-labelledby="h-ai">
+    <div class="bh"><h2 id="h-ai">An AI layer for an enterprise design system</h2><span class="one">Current contract, 2026 &middot; architecture and tooling, no client details</span></div>
+    <p>Coding agents write UI that looks right but misuses the design system: a token that doesn't exist, a prop the component never had, an answer that was true a version ago. The cause is upstream. Figma, the code, Storybook and the docs each describe the component a little differently, and the agent has no single source to trust. I joined with no handover, read the backlog and the code, wrote the roadmap, and shipped in the first week.</p>
+    <img class="wide" loading="lazy" src="/portfolio/assets/ai-enablement/system-shape.svg" alt="Diagram: Figma, code and Storybook feed one component contract, which CI validates and an MCP server serves to coding agents">
+
+    <h3>Decisions and tradeoffs</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Decision</th><th>Instead of</th><th>Why, and what it cost</th></tr></thead>
+      <tbody>
+        <tr><td><b>A machine-readable contract per component</b>, validated in CI</td><td>Better prose docs, or letting agents read the source</td><td>Agents guess from prose. A contract makes the rules checkable: CI validates it, a local MCP server serves the version-correct answer, and evals test against it. Cost: up-front schema design, and contracts to maintain, so a pipeline drafts them.</td></tr>
+        <tr><td><b>Deterministic first, a model second, a person for intent</b></td><td>Letting a model draft whole contracts</td><td>Extract what can be proven from source, let the model fill the gaps as listed open questions, and stop at a draft a person approves. Slower than a one-shot draft, with far fewer confident mistakes.</td></tr>
+        <tr><td><b>Guard rails as hooks, not prompts</b></td><td>Instructions in steering files only</td><td>An agent can talk its way past a prompt but not past a hook. It can never approve a contract or print a secret. When a rule is too strict, you adjust the rule, not the agent.</td></tr>
+        <tr><td><b>Evals with a deterministic gate first</b></td><td>Only a model-graded score</td><td>A plain pass/fail check runs before any model-graded score, so a run that looks good but answered the wrong question still fails.</td></tr>
+      </tbody>
+    </table></div>
+    <p>I also built for the designers: review pages that let them answer a contract's open questions without reading JSON, and a Figma variant matrix turned into one Storybook story per cell, so visual tests cover every variant.</p>
+    <h3>The agent harness, in two minutes</h3>
+    <div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/V6waqPbh88w?rel=0" title="Agent harness demo" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="cta"><a class="btn" href="/portfolio/ai-enablement-design-systems.html">AI design system case study &rarr;</a><a class="btn ghost" href="https://youtu.be/V6waqPbh88w" target="_blank" rel="noopener">Harness video on YouTube &nearr;</a></div>
+  </section>
+
+  <!-- CALLOUT -->
+  <section id="callout" aria-labelledby="h-callout">
+    <div class="bh"><h2 id="h-callout">Callout</h2><span class="one">BuzzFeed, 2023 to 2026 &middot; admin app and render unit, lead author</span></div>
+    <p>An admin tool where non-engineers compose audience-targeted promotions across the site: a multi-step wizard, a condition builder for targeting, image cropping, undo and redo, and autosave with session resume. I built the admin in Next.js and React from scratch and worked directly with the designer on the theme system.</p>
+    <div class="duo">
+      <figure><img class="wide" loading="lazy" src="/portfolio/assets/callout/promotion-wizard.png" alt="Callout promotion wizard: information, targeting, unit type, content and review steps"><figcaption>The wizard hides layered targeting, triggers and variants behind one step at a time.</figcaption></figure>
+      <figure><img class="wide" loading="lazy" src="/portfolio/assets/callout/live-preview.png" alt="Callout live preview rendering the promotion through the production renderer"><figcaption>The preview runs on the same renderer that serves readers.</figcaption></figure>
+    </div>
+    <h3>Decisions and tradeoffs</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Decision</th><th>Instead of</th><th>Why, and what it cost</th></tr></thead>
+      <tbody>
+        <tr><td><b>Design the JSON contract first</b></td><td>Build the form and the renderer separately and reconcile later</td><td>One structure drives form generation, validation, the live preview and the production render. A teammate built the renderer's first pass against it, and it held across the team boundary. Cost: a slower start.</td></tr>
+        <tr><td><b>Preview through the literal production renderer</b></td><td>A separate preview renderer</td><td>A preview that only approximates erodes trust, and operators start shipping to check. Cost: the render unit lives in a shared library, so every change has a wider blast radius. The trigger system became a proper state machine, with tests on everything.</td></tr>
+        <tr><td><b>Governed presets over free-form styling</b></td><td>Open-ended colors and spacing</td><td>A theme dropdown, automatic contrast for body copy, spacing from the design file. Freedom only where breakage is acceptable. Cost: less operator flexibility, fewer broken promotions.</td></tr>
+        <tr><td><b>Spikes, not slides</b></td><td>Arguing estimates for undo, redo and autosave</td><td>Engineering, design and product saw them as expensive. Short exploration spikes showed they were easier than estimated, and they shipped.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cta"><a class="btn" href="/portfolio/callout.html">Callout case study &rarr;</a></div>
+  </section>
+
+  <!-- SORB -->
+  <section id="sorb" aria-labelledby="h-sorb">
+    <div class="bh"><h2 id="h-sorb">Sorb</h2><span class="one">Metatoy, 2026 &middot; designed every screen and built it</span></div>
+    <p>A token approved in Figma gets re-typed by hand in code and quietly drifts. Sorb lets a designer see a token change in the running app before anyone merges: a Figma plugin, a React SDK, a bridge server and a hosted multi-tenant platform. There was no separate designer. The plugin, the Token Explorer, version compare and the no-install tour are my designs.</p>
+    <div class="duo">
+      <figure><img class="wide" loading="lazy" src="/portfolio/assets/sorb/sorb-token-explorer.png" alt="Sorb Token Explorer listing tokens, their CSS variables, tiers and the components that use them"><figcaption>Token Explorer: every token, its CSS variable, its tier and which components use it.</figcaption></figure>
+      <figure><img class="wide" loading="lazy" src="/portfolio/assets/sorb/sorb-try-tour.png" alt="The no-install Sorb tour at try.sorbcloud.com"><figcaption>The no-install tour: the real plugin and a real storefront in the browser.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>Tokens as CSS custom properties on <code>:root</code></b>, so six UI stacks (Bootstrap, Tailwind, MUI, Mantine, PrimeVue, Angular Material) re-theme from one token set. Cost: it depends on each framework exposing its theme as CSS variables, so adapters fill the gaps. The same mechanism themes across a Shadow DOM boundary.</li>
+      <li><b>Preview fails safe.</b> If the bridge is down, the SDK falls back to the committed tokens, so an experiment never breaks production.</li>
+      <li><b>Diagnostics that name which side failed</b> (plugin, bridge, app or cloud), and one-click device pairing instead of pasting keys.</li>
+    </ul>
+    <div class="cta"><a class="btn" href="https://try.sorbcloud.com" target="_blank" rel="noopener">Try Sorb, no install &nearr;</a><a class="btn ghost" href="/portfolio/sorb.html">Sorb case study &rarr;</a></div>
+  </section>
+
+  <!-- MIGRATION -->
+  <section id="migration" aria-labelledby="h-mig">
+    <div class="bh"><h2 id="h-mig">An agent-led framework migration</h2><span class="one">BuzzFeed, 2025 to 2026 &middot; Staff Software Engineer</span></div>
+    <p>A decade-old Python app of about 70,000 lines needed to move to Next.js and React. The goal was to prove agents could do most of a migration safely, and make it repeatable.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01 &middot; SAFETY NET</span><h4>Coverage first</h4><p>Worker agents raised unit-test coverage from 26% to 97% before any porting. That surfaced four latent bugs. Thresholds were then locked.</p></div>
+      <div class="step"><span class="n">02 &middot; PORT</span><h4>One slice at a time</h4><p>An agent loop ported handlers to server-side data fetching and routes, under a strict lift-and-shift rule.</p></div>
+      <div class="step"><span class="n">03 &middot; VERIFY</span><h4>Every commit</h4><p>The full suite of about 2,306 tests ran on every commit, and each page was compared side by side with production.</p></div>
+      <div class="step person"><span class="n">04 &middot; DECIDE</span><h4>A person decides</h4><p>The agent paused only at real blockers. 71 decisions were logged with options, risk and outcome.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">8%</div><div class="k">of the estimated engineering time</div></div>
+      <div class="stat"><div class="big">26&rarr;97%</div><div class="k">test coverage, raised before the port began</div></div>
+      <div class="stat"><div class="big">12</div><div class="k">similar systems the packaged blueprint was written for</div></div>
+    </div>
+    <img class="wide" loading="lazy" src="/portfolio/assets/agentic-migration/migration-loop.png" alt="The migration agent loop: port a slice, run the suite, compare with production, escalate blockers to a person">
+    <div class="cta" style="margin-top:12px"><a class="btn" href="/portfolio/agentic-migration.html">Migration case study &rarr;</a></div>
+  </section>
+
+  <!-- ALSO -->
+  <section id="also" aria-labelledby="h-also">
+    <div class="bh"><h2 id="h-also">Also relevant</h2><span class="one">Shorter, and each one maps to something in the job description</span></div>
+    <div class="pair also">
+      <div class="card"><div class="banner" style="background-image:url('scout-banner.svg');background-color:#fff;background-size:92% auto" role="img" aria-label="Scout: see how your design system is used across every repo"></div><h4>Scout: Angular support</h4><p>Scout, an open-source design-system adoption tracker, only understood React. I added Angular in 19 merged pull requests: template parsing, selector matching and library indexing, tested against six public Angular apps.</p><div class="links"><a class="btn sm" href="https://github.com/scoutui/scout/pulls?q=is%3Apr+author%3Anhunsaker" target="_blank" rel="noopener">My pull requests &nearr;</a><a class="btn sm ghost" href="https://github.com/scoutui/scout" target="_blank" rel="noopener">Scout on GitHub &nearr;</a></div></div>
+      <div class="card"><div class="banner" style="background-image:url('validonce-banner.png');background-color:#231f20;background-size:145% auto" role="img" aria-label="validonce: write rules once, enforce them everywhere"></div><h4>validonce, with a Helm chart</h4><p>An open-source validation library in five languages: the server's rules travel as data and the same rules run in the browser. Its Helm chart (Deployments, probes, NetworkPolicy, non-root containers, a Helm test) is installed on a kind cluster in CI.</p><div class="links"><a class="btn sm" href="https://github.com/metatoy/validonce" target="_blank" rel="noopener">validonce on GitHub &nearr;</a></div></div>
+      <div class="card"><img class="thumb" style="aspect-ratio:2/1" loading="lazy" src="/portfolio/assets/foundation-ui/ui-elements.png" alt="Foundation UI elements: BuzzFeed's internal component set on Bootstrap"><h4>Foundation UI</h4><p>BuzzFeed's internal UI standard, built on Bootstrap so effort went into our patterns and review rubric instead of reinventing components. It stayed the standard for four years without a rewrite.</p><div class="links"><a class="btn sm" href="/portfolio/foundation-ui.html">Foundation UI case study &rarr;</a></div></div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" aria-labelledby="h-map">
+    <div class="bh"><h2 id="h-map">How this maps to the role</h2><span class="one">Access Analyzer: dense data, expert users, a new UI</span></div>
+    <div class="pair">
+      <div class="card"><h4>Architecture that holds as it grows</h4><ul>
+        <li>Contracts at the seams: Callout's JSON contract, the design-system component contracts, Sorb's shared core.</li>
+        <li>Boundaries a linter or CI can enforce, which is what Feature-Sliced Design adds inside one app.</li>
+        <li>Theming through CSS custom properties, which works across frameworks and Web Components.</li>
+      </ul></div>
+      <div class="card"><h4>UX owned from concept to production</h4><ul>
+        <li>Sorb: every screen designed and built, with no separate designer.</li>
+        <li>Callout: making a powerful tool feel safe with preview, undo, redo and autosave.</li>
+        <li>Designer-facing review tools, so people answer questions without reading JSON.</li>
+      </ul></div>
+      <div class="card"><h4>AI-first, with guard rails</h4><ul>
+        <li>Claude Code every day, with written rules, approved plans and a separate QA agent.</li>
+        <li>A safety net before agents touch code, and every commit held to the full suite.</li>
+        <li>A UI that agents can extend safely: contracts, hooks and evals, not prompts alone.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer>Nathan O'Brien &middot; <a href="https://n8plusus.com">n8plusus.com</a> &middot; <a href="/portfolio/">Portfolio</a> &middot; <a href="https://linkedin.com/in/nathanhunsaker">LinkedIn</a> &middot; Prepared December 2026</footer>
+</div>
+</body>
+</html>
