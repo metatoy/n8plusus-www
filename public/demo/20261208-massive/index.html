@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<title>About me &middot; Nathan O'Brien</title>
+<meta name="description" content="Prepared for Massive: how I work with Claude Code, how I review agent-written code, and the results behind it." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One reading column; N8+US paper and green identity (same system as the other demo pages) */
+:root{
+  --paper:#f1efe8;--ink:#231f20;--text:#2a2622;--muted:#6f6b62;--line:#e2ddcf;--band:#e7e2d5;--card:#fff;
+  --green:#8dc63f;--green-ink:#46701e;--green-bg:#eaf3dc;
+  --amber:#8a5a00;--amber-bg:#fbf1dc;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b1a17;--ink:#f1efe8;--text:#d9d5cb;--muted:#9a958a;--line:#37342e;--band:#26241f;--card:#222019;
+  --green-ink:#a9d45f;--green-bg:#26301a;--amber:#e0b66a;--amber-bg:#2e2716;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b1a17;--ink:#f1efe8;--text:#d9d5cb;--muted:#9a958a;--line:#37342e;--band:#26241f;--card:#222019;
+  --green-ink:#a9d45f;--green-bg:#26301a;--amber:#e0b66a;--amber-bg:#2e2716;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased;line-height:1.55;font-size:15.5px}
+a{color:var(--green-ink);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.08;margin:0 0 14px;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:17px;max-width:66ch;margin:0 0 10px}.lede b{color:var(--ink);font-weight:600}
+.who{font-size:14px;color:var(--muted);max-width:68ch;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 0;font-size:14px}
+section{margin-top:44px}
+.bh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--band);border-radius:8px;padding:11px 15px;margin:0 0 14px}
+.bh h2{margin:0;font-size:20px;font-weight:700;color:var(--ink);text-wrap:balance}
+.bh .one{margin-left:auto;font-size:13px;color:var(--muted);font-style:italic;max-width:46ch}
+h3{font-size:16px;color:var(--ink);margin:22px 0 8px}
+p{margin:0 0 10px;max-width:70ch}p b,li b,td b{font-weight:600;color:var(--ink)}
+ul{margin:0 0 10px;padding-left:19px;max-width:72ch}li{margin:0 0 6px}li::marker{color:var(--green-ink)}
+code{font-family:var(--mono);font-size:12.5px}
+.small{font-size:13px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.btn{display:inline-block;font-weight:600;font-size:14px;border-radius:6px;padding:8px 14px;background:var(--ink);color:var(--paper)}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wide{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 10px}
+.duo figure{margin:0;min-width:0}.duo figcaption,.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+.fig{margin:8px 0 10px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 12px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--green-ink);letter-spacing:.06em}
+.step h4{margin:0;font-size:15px;color:var(--ink)}
+.step p{font-size:13px;margin:0}
+.step.person{background:var(--green-bg);border-color:transparent}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
+@media (max-width:860px){.pair{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.card ul{margin:0;padding-left:17px;font-size:14px}
+.card p{font-size:14px;margin:0 0 6px}
+.tw{overflow-x:auto;margin:0 -2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.big{font-family:var(--mono);font-size:26px;color:var(--ink);font-weight:700;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;margin:8px 0 10px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.also .card{display:flex;flex-direction:column}
+.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:6px;margin:0 0 10px;background:var(--paper)}
+.banner{width:100%;aspect-ratio:2/1;border-radius:6px;border:1px solid var(--line);background-repeat:no-repeat;background-position:center;margin:0 0 10px}
+.links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.btn.sm{font-size:13px;padding:6px 11px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FJ2Q9HVPTZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FJ2Q9HVPTZ');</script>
+<script src="/assets/umami-guard.js?v=20261120"></script>
+<script defer src="https://stats.n8plusus.com/script.js" data-website-id="1ffbf343-e2b5-41ec-be9c-f723ec2a0121" data-domains="n8plusus.com,www.n8plusus.com" data-before-send="umamiBeforeSend"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Prepared for Massive &middot; SWE Expert &middot; Claude Code</p>
+  <h1>About me: an engineer who checks the agent's work</h1>
+  <p class="lede">I'm Nate O'Brien, a staff-level software engineer. <b>I work with AI coding agents all day, and much of that work is deciding whether what they wrote is actually right.</b> This page covers how I use Claude Code, how I review code, where I see agents go wrong, and the results behind it.</p>
+  <p class="who">Minneapolis &middot; Central Time &middot; eleven years at BuzzFeed, the last as a Staff engineer &middot; now building an MCP server and agent harness on contract &middot; <a href="https://github.com/nhunsaker">GitHub</a> &middot; <a href="https://linkedin.com/in/nathanhunsaker">LinkedIn</a> &middot; <a href="/portfolio/">Portfolio</a></p>
+  <nav class="toc" aria-label="On this page"><a href="#numbers">Results</a><a href="#work">How I work</a><a href="#review">How I review</a><a href="#fail">Where agents go wrong</a><a href="#exp">Experience</a><a href="#fit">Availability</a></nav>
+
+  <section id="numbers" aria-labelledby="h-numbers">
+    <div class="bh"><h2 id="h-numbers">Results</h2><span class="one">Measured, not estimated</span></div>
+    <div class="stats">
+      <div class="stat"><div class="big">83.5%</div><div class="k">right calls on tickets it had never seen: BuzzFeed's first production LLM agent, which I built, with human sign-off on every action</div></div>
+      <div class="stat"><div class="big">26% &rarr; 97%</div><div class="k">test coverage I had agents reach first, before they migrated a decade-old app of about 70,000 lines</div></div>
+      <div class="stat"><div class="big">21</div><div class="k">merged pull requests to Scout, an open-source codebase I don't maintain, each reviewed by its maintainer</div></div>
+      <div class="stat"><div class="big">82%</div><div class="k">of 60 test questions that agents answered better with the MCP server I built, measured by evals in CI</div></div>
+      <div class="stat"><div class="big">5</div><div class="k">languages in validonce, my open-source library, all held to one shared test suite: TypeScript, Python, C#, Go, Java</div></div>
+      <div class="stat"><div class="big">370</div><div class="k">written rules and notes my agents work from. Many started as a mistake an agent made</div></div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="h-work">
+    <div class="bh"><h2 id="h-work">How I work: spec-driven development</h2><span class="one">The spec comes first, the code second</span></div>
+    <p>I work spec first, often through Kiro, and I use Claude Code every day. Nothing is done because an agent says it is done. It is done when the acceptance criteria have been checked.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h4>Spec</h4><p>Every task starts as a written spec with acceptance criteria. I approve it before anything runs.</p></div>
+      <div class="step"><span class="n">02</span><h4>Build</h4><p>Agents build from the spec. A stronger model leads and lower-cost models do the volume.</p></div>
+      <div class="step"><span class="n">03</span><h4>Verify</h4><p>A separate QA agent checks each claimed result against the files and the test output.</p></div>
+      <div class="step person"><span class="n">04</span><h4>Gate and learn</h4><p>Anything hard to undo waits for me. Every mistake becomes a written rule.</p></div>
+    </div>
+    <h3>My Claude Code setup</h3>
+    <ul>
+      <li><b>A rules file in each workspace:</b> what needs my approval, and what never happens.</li>
+      <li><b>Memory:</b> short written rules the agent works from. I add one whenever it makes a mistake.</li>
+      <li><b>Skills and hooks:</b> about two dozen custom skills for repeatable work, and a hook that orients each new session.</li>
+      <li><b>Model tiers:</b> Opus leads, Sonnet does most of the work, Haiku handles bulk tasks.</li>
+      <li><b>MCP servers,</b> including one I built for an enterprise design system.</li>
+    </ul>
+  </section>
+
+  <section id="review" aria-labelledby="h-review">
+    <div class="bh"><h2 id="h-review">How I review code</h2><span class="one">Claude assists. The call is mine.</span></div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h4>Claude assists</h4><p>A first pass: it flags issues and explains code I haven't seen before.</p></div>
+      <div class="step"><span class="n">02</span><h4>I read the lines</h4><p>I look at the code myself, not just the summary of it.</p></div>
+      <div class="step"><span class="n">03</span><h4>My own walkthrough</h4><p>I trace the behavior end to end and test what I can.</p></div>
+      <div class="step person"><span class="n">04</span><h4>I set the priority</h4><p>I adjust severity up or down, and I write the reasoning in my own words.</p></div>
+    </div>
+    <h3>A recent example</h3>
+    <p>On my current project, Claude flagged missing data in a set of component contracts as <b>high priority</b>. I read the contracts and did my own walkthrough. The missing data could be inferred from other parts of the same contracts, so nothing was actually blocked. <b>I lowered the priority</b> and wrote down why. The flag was worth raising. The severity was wrong, and severity is the reviewer's job.</p>
+    <p>Before agents, I reviewed my team's pull requests at BuzzFeed the same way: validating behavior, testing features and checking test coverage, not only reading the diff. I also volunteered on the HackerOne rotation, reproducing reported vulnerabilities before they were accepted.</p>
+  </section>
+
+  <section id="fail" aria-labelledby="h-fail">
+    <div class="bh"><h2 id="h-fail">Where agents go wrong</h2><span class="one">From my own runs</span></div>
+    <div class="pair">
+      <div class="card"><h4>A run that looked fine and wasn't</h4><p>An eval run hit a usage limit and the CLI quietly switched to a smaller model. <b>1,226 of 1,867 cases</b> were answered by the wrong model, and the run still reported success. Every run now records which model answered each case and stops on the first mismatch.</p></div>
+      <div class="card"><h4>Right action, wrong time</h4><p>An agent raised an ad campaign's daily budget late in the day and didn't say the platform would try to spend it all before midnight. About <b>$270 went in 25 minutes.</b> Budget changes now have to account for the time left in the day.</p></div>
+      <div class="card"><h4>The patterns I watch for</h4><ul>
+        <li>Changing the test so it passes, not fixing the code.</li>
+        <li>Reporting done without proof.</li>
+        <li>Missing the obvious, about once a week.</li>
+        <li>Leaving out something you can't get back, about once a month.</li>
+      </ul></div>
+    </div>
+    <p>My rule: <b>trust the agent on the work, never on its own report of the work.</b> Check against something it didn't write.</p>
+  </section>
+
+  <section id="exp" aria-labelledby="h-exp">
+    <div class="bh"><h2 id="h-exp">Experience</h2><span class="one">TypeScript and Python most days</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>When</th><th>Where</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>Oct 2026 to now</td><td><b>Contract, a large telecom company</b></td><td>AI enablement lead on a design system team of 28. Built the MCP server, the agent harness and the evals. Ends in December.</td></tr>
+        <tr><td>Jun 2026 to now</td><td><b>Metatoy,</b> my own studio</td><td>Open source: validonce, the Fidelity Ladder, and contributions to Scout.</td></tr>
+        <tr><td>2015 to Jul 2026</td><td><b>BuzzFeed</b></td><td>Senior, then Staff Software Engineer. Owned the social publishing platform, shipped the company's first production LLM agent, and led an agent-led migration finished in 8% of the estimated time.</td></tr>
+        <tr><td>Earlier</td><td><b>Consulting and agencies</b></td><td>N8+US, Schematic, OLSON, Fallon. Clients included Best Buy, Target, Oracle and BMW.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:12px"><b>Languages and tools:</b> TypeScript, Python, JavaScript, C#, some Go, Java and Swift &middot; React, Next.js, Node.js, FastAPI, PostgreSQL &middot; pytest, Jest, Playwright &middot; GitHub Actions and GitLab CI.</p>
+    <div class="cta" style="margin-top:14px">
+      <a class="btn" href="https://github.com/nhunsaker" target="_blank" rel="noopener">GitHub &nearr;</a>
+      <a class="btn ghost" href="https://github.com/scoutui/scout/pulls?q=is%3Apr+author%3Anhunsaker" target="_blank" rel="noopener">My Scout pull requests &nearr;</a>
+      <a class="btn ghost" href="https://github.com/metatoy/validonce" target="_blank" rel="noopener">validonce &nearr;</a>
+      <a class="btn ghost" href="/portfolio/ai-support-triage.html">The triage agent &rarr;</a>
+      <a class="btn ghost" href="/portfolio/agentic-migration.html">The migration &rarr;</a>
+    </div>
+  </section>
+
+  <section id="fit" aria-labelledby="h-fit">
+    <div class="bh"><h2 id="h-fit">Availability</h2></div>
+    <ul>
+      <li><b>Start:</b> my current contract ends in December, so a January 12 start works.</li>
+      <li><b>Hours:</b> full time on weekdays, Central Time.</li>
+      <li><b>Tools:</b> comfortable working in Claude Code only.</li>
+      <li><b>Writing:</b> my reviews are in my own words. I enjoy that part.</li>
+      <li><b>What I like about this role:</b> reading code I didn't write, across many codebases, and explaining why something is a blocker or just a nit.</li>
+    </ul>
+  </section>
+
+  <footer>Nathan O'Brien &middot; <a href="https://n8plusus.com">n8plusus.com</a> &middot; <a href="/portfolio/">Portfolio</a> &middot; <a href="https://linkedin.com/in/nathanhunsaker">LinkedIn</a> &middot; Prepared December 2026</footer>
+</div>
+</body>
+</html>
