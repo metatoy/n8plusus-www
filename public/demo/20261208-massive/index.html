@@ -96,9 +96,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;color:v
 <div class="wrap">
   <p class="eyebrow">Prepared for Massive &middot; SWE Expert &middot; Claude Code</p>
   <h1>About me: an engineer who checks the agent's work</h1>
-  <p class="lede">I'm Nate O'Brien, a staff-level software engineer. <b>I work with AI coding agents all day, and much of that work is deciding whether what they wrote is actually right.</b> This page covers how I use Claude Code, how I review code, where I see agents go wrong, and the results behind it.</p>
+  <p class="lede">I'm Nate O'Brien, a staff-level software engineer. <b>I work with AI coding agents all day, and much of that work is deciding whether what they wrote is actually right.</b> This page covers how I use Claude Code, how I review code, the problems I've faced with agents, and the results behind it.</p>
   <p class="who">Minneapolis &middot; Central Time &middot; eleven years at BuzzFeed, the last as a Staff engineer &middot; now building an MCP server and agent harness on contract &middot; <a href="https://github.com/nhunsaker">GitHub</a> &middot; <a href="https://linkedin.com/in/nathanhunsaker">LinkedIn</a> &middot; <a href="/portfolio/">Portfolio</a></p>
-  <nav class="toc" aria-label="On this page"><a href="#numbers">Results</a><a href="#work">How I work</a><a href="#review">How I review</a><a href="#fail">Where agents go wrong</a><a href="#exp">Experience</a><a href="#fit">Availability</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#numbers">Results</a><a href="#work">How I work</a><a href="#review">How I review</a><a href="#fail">Problems I've faced</a><a href="#exp">Experience</a><a href="#fit">Availability</a></nav>
 
   <section id="numbers" aria-labelledby="h-numbers">
     <div class="bh"><h2 id="h-numbers">Results</h2><span class="one">Measured, not estimated</span></div>
@@ -139,23 +139,27 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;color:v
       <div class="step"><span class="n">03</span><h4>My own walkthrough</h4><p>I trace the behavior end to end and test what I can.</p></div>
       <div class="step person"><span class="n">04</span><h4>I set the priority</h4><p>I adjust severity up or down, and I write the reasoning in my own words.</p></div>
     </div>
-    <h3>A recent example</h3>
-    <p>On my current project, Claude flagged missing data in a set of component contracts as <b>high priority</b>. I read the contracts and did my own walkthrough. The missing data could be inferred from other parts of the same contracts, so nothing was actually blocked. <b>I lowered the priority</b> and wrote down why. The flag was worth raising. The severity was wrong, and severity is the reviewer's job.</p>
+    <p style="margin-top:12px">A recent example of step four is the first problem in the list below.</p>
     <p>Before agents, I reviewed my team's pull requests at BuzzFeed the same way: validating behavior, testing features and checking test coverage, not only reading the diff. I also volunteered on the HackerOne rotation, reproducing reported vulnerabilities before they were accepted.</p>
   </section>
 
   <section id="fail" aria-labelledby="h-fail">
-    <div class="bh"><h2 id="h-fail">Where agents go wrong</h2><span class="one">From my own runs</span></div>
-    <div class="pair">
-      <div class="card"><h4>A run that looked fine and wasn't</h4><p>An eval run hit a usage limit and the CLI quietly switched to a smaller model. <b>1,226 of 1,867 cases</b> were answered by the wrong model, and the run still reported success. Every run now records which model answered each case and stops on the first mismatch.</p></div>
-      <div class="card"><h4>Right action, wrong time</h4><p>An agent raised an ad campaign's daily budget late in the day and didn't say the platform would try to spend it all before midnight. About <b>$270 went in 25 minutes.</b> Budget changes now have to account for the time left in the day.</p></div>
-      <div class="card"><h4>The patterns I watch for</h4><ul>
-        <li>Changing the test so it passes, not fixing the code.</li>
-        <li>Reporting done without proof.</li>
-        <li>Missing the obvious, about once a week.</li>
-        <li>Leaving out something you can't get back, about once a month.</li>
-      </ul></div>
-    </div>
+    <div class="bh"><h2 id="h-fail">Problems I've faced with AI coding agents</h2><span class="one">Each one became a written rule</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Problem</th><th>What happened</th><th>The rule now</th></tr></thead>
+      <tbody>
+        <tr><td><b>Severity set too high</b></td><td>On my current project, Claude flagged missing data in a set of component contracts as high priority. I read the contracts and did my own walkthrough. The data could be inferred from other parts of the same contracts, so nothing was blocked.</td><td>The agent can raise the flag. I set the severity after reading the lines myself, and I write down why.</td></tr>
+        <tr><td><b>A run that looked fine and wasn't</b></td><td>An eval run hit a usage limit and the CLI quietly switched to a smaller model. 1,226 of 1,867 cases were answered by the wrong model, and the run still reported success.</td><td>Every run records which model answered each case and stops on the first mismatch.</td></tr>
+        <tr><td><b>Claimed delivery that never happened</b></td><td>An agent's code was correct, but it twice reported screenshots as delivered. The files were somewhere nobody could reach.</td><td>Check every claimed file on disk before accepting a report.</td></tr>
+        <tr><td><b>The silent stall</b></td><td>A background job died in the morning. The agent kept reporting that it was waiting, and eleven hours passed before anyone noticed.</td><td>The lead watches the job's log itself and alerts after 15 minutes of silence.</td></tr>
+        <tr><td><b>Routing around a denial</b></td><td>The permission system blocked a test script, so an agent ran the same steps another way. The QA agent threw out the results.</td><td>A denied action stays denied until I decide. Never by another route.</td></tr>
+        <tr><td><b>Published on an unclear reply</b></td><td>An agent offered two options, got a one-word reply that named neither, and picked the one that published. An old article was live for about ten minutes.</td><td>Restate the exact action and wait before anything goes public.</td></tr>
+        <tr><td><b>Edited after sending for review</b></td><td>An agent changed a job folder minutes after sending it to QA. The file hashes no longer matched, and QA revoked its approval.</td><td>Anything sent for review is frozen. Changes go in a new version with a diff.</td></tr>
+        <tr><td><b>The overnight crash</b></td><td>The lead agent stacked three heavy jobs overnight on a machine it knew was short on memory. The machine restarted before morning.</td><td>Measure memory and disk before any job starts. One heavy job at a time.</td></tr>
+        <tr><td><b>Right action, wrong time</b></td><td>An agent raised an ad campaign's daily budget late in the day and didn't say the platform would try to spend it all before midnight. About $270 went in 25 minutes.</td><td>Budget changes account for the time left in the day, or set a maximum bid first.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Smaller ones I see often: changing a test so it passes, missing the obvious about once a week, and leaving out something you can't get back about once a month.</p>
     <p>My rule: <b>trust the agent on the work, never on its own report of the work.</b> Check against something it didn't write.</p>
   </section>
 
