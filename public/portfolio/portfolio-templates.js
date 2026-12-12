@@ -267,7 +267,9 @@
     return {
       title: `${p.title} — Nathan O'Brien`,
       description: p.description || p.summary || "",
-      image: p.thumb || "",
+      image: p.ogImage || p.thumb || "",
+      // ogImage: a 1200x627 social preview (LinkedIn size); falls back to the card thumb.
+      imageSized: !!p.ogImage,
     };
   }
 

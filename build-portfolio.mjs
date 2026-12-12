@@ -35,7 +35,7 @@ const page = (p) => {
   const meta = PF.projectMeta(p);
   const canonical = `${ORIGIN}/portfolio/${encodeURIComponent(p.slug)}.html`;
   const ogImg = meta.image
-    ? `\n<meta property="og:image" content="${ORIGIN}${PF.esc(meta.image)}" />\n<meta name="twitter:card" content="summary_large_image" />`
+    ? `\n<meta property="og:image" content="${ORIGIN}${PF.esc(meta.image)}" />${meta.imageSized ? '\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="627" />' : ""}\n<meta name="twitter:card" content="summary_large_image" />`
     : `\n<meta name="twitter:card" content="summary" />`;
   const jsonld = JSON.stringify({
     "@context": "https://schema.org",

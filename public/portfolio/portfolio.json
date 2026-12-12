@@ -444,6 +444,7 @@
     {
       "slug": "ai-enablement-design-systems",
       "thumb": "/portfolio/assets/ai-enablement/ai-enablement-thumb.jpg",
+      "ogImage": "/portfolio/assets/ai-enablement/ai-enablement-og.jpg",
       "tracks": [
         "design"
       ],
@@ -665,6 +666,7 @@
       "tracks": ["engineering"],
       "walkthrough": "/portfolio/walkthroughs/ai-triage.html",
       "thumb": "/portfolio/assets/ai-triage/triage-thumb-slack.jpg",
+      "ogImage": "/portfolio/assets/ai-triage/ai-triage-og.jpg",
       "era": "buzzfeed",
       "featured": true,
       "status": "complete",
