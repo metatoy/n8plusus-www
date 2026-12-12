@@ -676,6 +676,7 @@
       "client": "BuzzFeed",
       "skills": [
         "LLM agents",
+        "Claude",
         "evals",
         "MCP",
         "Slack",
@@ -683,8 +684,8 @@
         "Python",
         "prompt & agent design"
       ],
-      "summary": "An agent that took over support-ticket triage and ran the full loop in production, with human sign-off.",
-      "description": "An agent that took over support-ticket triage: it classifies and routes each ticket, then a gated investigator agent reads the live system, code, telemetry, and docs to draft the fix and the reply — with a human approving every action.",
+      "summary": "An agent built on Claude that took over support-ticket triage and ran the full loop in production, with human sign-off.",
+      "description": "An agent built on Claude that took over support-ticket triage: it classifies and routes each ticket, then a gated investigator agent reads the live system, code, telemetry, and docs to draft the fix and the reply — with a human approving every action.",
       "media": [],
       "roleTypes": [
         "solo",
@@ -735,6 +736,7 @@
               "name": "Optimization loop",
               "applied": "Blind-triage → three-lens scoring → meta-optimize; routing 54% → mid-70s on a locked holdout."
             },
+            {"name": "Claude Code (CLI)", "applied": "The agent loop runs as a looped Claude CLI process against the tool surface."},
             {
               "name": "MCP servers",
               "applied": "Served the rulebook over HTTP + MCP so humans and agents read the same rules."
