@@ -6,6 +6,7 @@ import nodemailer from 'nodemailer';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mintToken, verifyToken, rateLimit, checkContent, logContact } from './contact-guard.mjs';
+import { privateDemo, PRIVATE_DEMOS } from './private-demo.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const {
@@ -122,6 +123,12 @@ app.post('/api/contact', async (req, res) => {
     return res.status(502).json({ ok: false, error: 'Could not send right now — try again shortly.' });
   }
 });
+
+// Private, password-protected demo pages (not for search engines): before the static files.
+const servePrivate = privateDemo(path.join(__dirname, 'private-demos'));
+for (const slug of Object.keys(PRIVATE_DEMOS)) {
+  app.get([`/demo/:slug(${slug})`, `/demo/:slug(${slug})/`, `/demo/:slug(${slug})/index.html`], servePrivate);
+}
 
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
