@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Private, password-protected page: keep search engines out.
+Disallow: /demo/20261224el
 
 Sitemap: https://n8plusus.com/sitemap.xml
